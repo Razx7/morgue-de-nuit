@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgue de nuit, le jeu d'horreur à télécharger</title>
+<meta name="description" content="Un jeu d'horreur pour Windows. Tu es le veilleur de la morgue. Tu restes assis et tu attends 6 heures.">
+<meta name="theme-color" content="#0b1110">
+<link rel="icon" href="img/icone.png">
+<link rel="preload" href="fonts/StardosStencil-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+
+<header class="bar">
+  <a class="brand" href="#contenu"><img src="img/icone.png" alt="" width="30" height="30"> Morgue de nuit</a>
+  <nav aria-label="Sections">
+    <a href="#tiroirs">Les visiteurs</a>
+    <a href="#repondeur">Le répondeur</a>
+    <a href="#installer">Installer</a>
+  </nav>
+  <span class="clock" id="clock" title="L'heure avance quand tu descends la page">00:00</span>
+  <button class="sound" id="sound" type="button" aria-pressed="false">Son coupé</button>
+</header>
+
+<main id="contenu">
+
+<section class="hero" id="hero">
+  <div class="scene" aria-hidden="true">
+    <img src="img/centre.webp" alt="">
+    <div class="torch"></div>
+  </div>
+  <h1>Morgue<br>de nuit</h1>
+  <p class="lead">Tu es le nouveau veilleur. Tu restes assis et tu attends 6 heures. Quelque chose ne veut pas que tu y arrives.</p>
+  <div class="console">
+    <div class="console-in">
+      <p class="morel">« Si tu écoutes ça, c'est que t'as pris ma place. »</p>
+      <div class="console-row">
+        <span class="hand">cinq nuits à tenir</span>
+        <a class="btn dl" href="MorgueDeNuit.zip">Télécharger le jeu</a>
+      </div>
+    </div>
+    <ul class="chips" aria-label="Infos">
+      <li>Windows 64 bits</li><li>Gratuit</li><li class="size">Environ 700 Mo</li><li>En français</li><li>Casque conseillé</li>
+    </ul>
+  </div>
+  <p class="hint">Bouge la souris : ta lampe éclaire le bureau.</p>
+</section>
+
+<section class="strip" aria-label="Images du jeu">
+  <ul id="strip">
+    <li><button type="button"><img src="img/gauche.webp" alt="La porte de gauche, vue depuis la chaise" loading="lazy"></button></li>
+    <li><button type="button"><img src="img/cam2.webp" alt="Une caméra de surveillance de la morgue" loading="lazy"></button></li>
+    <li><button type="button"><img src="img/droite.webp" alt="Le côté droit du bureau, avec le réglage du froid" loading="lazy"></button></li>
+    <li><button type="button"><img src="img/cam5.webp" alt="La caméra 5, sur les tiroirs" loading="lazy"></button></li>
+    <li><button type="button"><img src="img/titre.webp" alt="L'écran titre du jeu" loading="lazy"></button></li>
+    <li><button type="button"><img src="img/cam4.webp" alt="La caméra 4, dans un couloir" loading="lazy"></button></li>
+  </ul>
+</section>
+
+<section class="wrap job">
+  <h2>Le boulot est simple</h2>
+  <p class="sub">C'est ce qu'on dit à tous les nouveaux. Tu ne quittes pas ta chaise, et tout part du même courant.</p>
+  <div class="bento">
+    <article class="big"><h3>Regarde les caméras</h3><p>Six caméras, peu lisibles. Pendant que tu regardes l'écran, tu ne regardes pas la porte.</p><img src="img/cam2.webp" alt="" loading="lazy"></article>
+    <article><h3>Ferme la porte</h3><p>Elle te sauve, mais elle mange le courant.</p></article>
+    <article><h3>Allume le couloir</h3><p>Certaines choses n'avancent que dans le noir.</p></article>
+    <article><h3>Garde le froid</h3><p>Si les tiroirs se réchauffent, l'un d'eux s'ouvre.</p></article>
+    <article><h3>Retiens ton souffle</h3><p>Il ne te voit pas. Il t'entend.</p></article>
+    <article class="wide"><h3>Et si tu veux pire</h3><p>Quatre difficultés. En Impossible, l'un d'eux est invisible : seul ton vieux caméscope le montre, et sa batterie est courte.</p></article>
+  </div>
+</section>
+
+<section class="wrap" id="tiroirs">
+  <h2>Trois tiroirs, trois visiteurs</h2>
+  <p class="sub">Ouvre-les si tu veux voir à quoi tu auras affaire. Personne ne t'oblige.</p>
+  <div class="drawers">
+    <div class="drawer">
+      <button type="button" aria-expanded="false" aria-controls="d1"><span class="tag">Le Drapé</span><span class="act">Ouvrir</span></button>
+      <div class="tray" id="d1"><div><img src="img/drape.webp" alt="Le Drapé, une forme sous un drap blanc"><p>Une forme sous un drap, dans le couloir de gauche.</p></div></div>
+    </div>
+    <div class="drawer">
+      <button type="button" aria-expanded="false" aria-controls="d2" data-knock><span class="tag">Tiroir 13</span><span class="act">Ouvrir</span></button>
+      <div class="tray" id="d2"><div><img src="img/tiroir.webp" alt="L'occupant du tiroir 13"><p>Arrivé sans papiers et sans nom. Le froid le retient.</p></div></div>
+    </div>
+    <div class="drawer">
+      <button type="button" aria-expanded="false" aria-controls="d3"><span class="tag">La Mariée</span><span class="act">Ouvrir</span></button>
+      <div class="tray" id="d3"><div><img src="img/mariee.webp" alt="La Mariée, en robe, face à toi"><p>Elle vient à la vitre. Ne la regarde pas trop longtemps.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap phone" id="repondeur">
+  <div>
+    <h2>Il y a un message pour toi</h2>
+    <p class="sub">André Morel veillait avant toi. Écoute son premier message, celui qui t'attend au début de la nuit 1.</p>
+  </div>
+  <div class="machine">
+    <div class="lcd"><span id="lcdTime">00:00</span><span id="lcdState">1 message</span></div>
+    <p class="subtitle" id="subtitle" aria-live="off">« … »</p>
+    <div class="progress"><i id="bar"></i></div>
+    <button class="btn ghost" id="play" type="button">Écouter le message</button>
+    <audio id="morel" src="audio/morel.ogg" preload="none"></audio>
+  </div>
+</section>
+
+<section class="wrap" id="touches">
+  <h2>Les touches</h2>
+  <p class="sub">Tout se joue au clavier. Tab les réaffiche pendant la partie.</p>
+  <dl class="keys">
+    <div><dt><kbd>Q</kbd><kbd>D</kbd></dt><dd>Tourner la tête</dd></div>
+    <div><dt><kbd>S</kbd></dt><dd>Caméras, puis <kbd>1</kbd> à <kbd>6</kbd></dd></div>
+    <div><dt><kbd class="long">Espace</kbd></dt><dd>Porte</dd></div>
+    <div><dt><kbd>F</kbd></dt><dd>Lumière du couloir</dd></div>
+    <div><dt><kbd>E</kbd></dt><dd>Refroidir, en regardant à droite</dd></div>
+    <div><dt><kbd>Ctrl</kbd></dt><dd>Retenir son souffle</dd></div>
+    <div><dt><kbd>Z</kbd></dt><dd>Lire les papiers</dd></div>
+    <div><dt><kbd>R</kbd></dt><dd>Répondeur</dd></div>
+    <div><dt><kbd>C</kbd></dt><dd>Caméscope (Impossible)</dd></div>
+    <div><dt><kbd>Échap</kbd></dt><dd>Pause</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" id="installer">
+  <h2>Installer en quatre étapes</h2>
+  <p class="sub">Rien à installer au sens classique : tu décompresses et tu lances.</p>
+  <ol class="steps">
+    <li><h3>Télécharge</h3><p>Le fichier <b>MorgueDeNuit.zip</b>. Selon ta connexion, ça peut prendre plusieurs minutes.</p></li>
+    <li><h3>Décompresse</h3><p>Clic droit sur le fichier, puis « Extraire tout ». Ne lance pas le jeu depuis l'intérieur du zip.</p></li>
+    <li><h3>Lance</h3><p>Ouvre le dossier et double-clique sur <b>MorgueDeNuit.exe</b>. Laisse le fichier <b>.pck</b> à côté de lui.</p></li>
+    <li><h3>Passe l'écran bleu</h3><p>Windows peut afficher « Windows a protégé votre ordinateur », parce que le jeu n'est pas signé. Si le fichier vient bien de cette page, clique sur « Informations complémentaires », puis « Exécuter quand même ».</p></li>
+  </ol>
+</section>
+
+<section class="wrap faq">
+  <h2>Avant de descendre à la morgue</h2>
+  <details><summary>Ça marche sur Mac, sur téléphone ?</summary><p>Non, seulement sur un PC Windows 64 bits. Tu peux lire cette page sur ton téléphone et télécharger plus tard sur ton PC.</p></details>
+  <details><summary>Le jeu rame. Que faire ?</summary><p>Dans le menu, va dans les réglages des graphismes et descends la qualité (Bas, Moyen, Élevé, Ultra).</p></details>
+  <details><summary>Le micro est-il obligatoire ?</summary><p>Non. Il est coupé au départ. Tu peux l'activer dans les réglages « Son et micro » si tu veux que le jeu t'écoute.</p></details>
+  <details><summary>Ça fait vraiment peur ?</summary><p>Il y a des apparitions soudaines, des cris et du sang. Si ce n'est pas pour toi, ne joue pas seul dans le noir.</p></details>
+</section>
+
+<section class="end">
+  <h2>Ta nuit commence à minuit</h2>
+  <a class="btn dl" href="MorgueDeNuit.zip">Télécharger le jeu</a>
+  <p class="hand">et n'oublie pas : ne lui parle pas.</p>
+</section>
+</main>
+
+<footer><p>Un jeu fait maison avec Godot et Blender. <a href="CREDITS.txt">Crédits et licences</a></p></footer>
+
+<dialog id="zoom" aria-label="Image en grand"><form method="dialog"><button class="btn ghost">Fermer</button></form><img alt=""></dialog>
+<script src="soustitres.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

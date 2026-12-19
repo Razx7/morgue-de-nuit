@@ -1,0 +1,60 @@
+# Crédits
+
+## Textures
+Toutes les textures viennent de **Poly Haven** (https://polyhaven.com), sous licence **CC0** (domaine public).
+Liste exacte : voir `tools/fetch_textures.py` (long_white_tiles, worn_tile_floor, grey_plaster_02,
+painted_metal_shutter, brushed_concrete, rusty_corrugated_iron, white_oak_veneer, green_metal_rust, worn_plaster_wall).
+
+Matières des monstres : `rough_linen` (drap), `floral_jacquard` (dentelle), `leather_white` et `fabric_leather_02`
+(pores et rides de la peau), préparées par `tools/make_drape_textures.py` et `tools/make_flesh_textures.py`.
+
+## Objets du bureau
+Objets 3D de **Poly Haven** (CC0) : liste exacte dans `tools/fetch_objects.py`.
+Papiers et images de saleté : dessinés par `tools/make_papers.py`.
+
+## Logiciels
+Godot Engine (MIT), Blender (GPL), MPFB (extension Blender ; ses modèles générés sont CC0).
+
+## Sons
+Bruitages conçus avec le skill *sound-effects* (synthèse) : recettes dans `audio/sfx/build_sons.py`.
+Enregistrements de terrain **CC0** (Freesound, via le jeu de données FSD50K) ; aucun crédit n'est exigé, liste pour mémoire :
+- Ambiance : 166952 (jamesabels), 249806 (spookymodem), 273466 (jemburyturner), 341612 (PureAudioNinja),
+  398746 (Anthousai), 323553 et 323554 (jameswrowles) — https://freesound.org/s/<numéro>/
+- Actions du joueur : 117556 (kougloff), 348238 (newagesoup), 406197 (kyles), 414763 (michorvath), 48980 (Lunardrive), 208718 (tompallant)
+- Monstres et jumpscares : 10360 (batchku), 10362 (batchku), 104003 (RutgerMuller), 166157 (Adam_N), 205749 (Yuval), 208893 (peridactyloptrix), 253945 (SARGENT_SOUND), 316558 (else_fucker), 318082 (Drkvixn91), 319528 (Vehicle), 369081 (newagesoup), 369111 (newagesoup), 369119 (newagesoup), 386573 (ShaneF91), 50903 (RutgerMuller), 51038 (RutgerMuller), 18631 (Walter_Odington), 389170 (akennedybrewer)
+
+## Voix
+
+Messages du répondeur et appel de la fin : voix de synthèse inventées avec **Qwen3-TTS** (modèles VoiceDesign et Base, licence Apache 2.0).
+Aucune voix de vraie personne n'est copiée. Recette : `audio/voix/` (ordre des étapes en tête de `build_voix.py`).
+Dossiers de l'histoire dessinés par `tools/make_dossiers.py`.
+
+## Musique
+
+- Composée avec music-production (projets dans `audio/musique/`). Banques : MS Basic (MIT), VSCO 2 Community Edition (CC0, Versilian Studios) ; synthé Surge XT (GPL, patch « xenofish/pads/reflections »). Aucun crédit requis pour la musique rendue.
+
+## Polices
+
+Special Elite (Astigmatic, licence Apache 2.0), Reenie Beanie (James Grieshaber, licence OFL), VT323 (Peter Hull, licence OFL) et Stardos Stencil (Vernon Adams, licence OFL), depuis Google Fonts ; DSEG7 (Keshikan, licence OFL) pour les afficheurs.
+Écriture à la main des papiers : Nothing You Could Do (Kimberly Geswein, licence OFL, dans `tools/polices/`). Licences dans `godot/assets/polices/`.
+
+## Fausses alertes et interface
+
+Recettes dans `audio/sfx/build_peur.py`. Enregistrements CC0 (Freesound, via FSD50K) : 264589, 188204, 419972, 125956, 273466, 434548, 386218, 405320.
+Étiquette des menus dessinée par `tools/make_tag.py` ; silhouette fabriquée par `blender/build_silhouette.py` (MPFB, CC0).
+Souffle retenu et caméscope : `audio/sfx/build_souffle.py`. Enregistrements CC0 (Freesound, via FSD50K) : 414213, 401333, 338219, 338220.
+
+Décor vivant et lampe qui tombe : `audio/sfx/build_decor.py`. Enregistrements CC0 (Freesound, via FSD50K) : 249806, 328398, 390368, 259553.
+Sang de l'interface dessiné par `tools/make_blood.py`, avec la police Permanent Marker (Font Diner, licence Apache 2.0, dans `tools/polices/`).
+Sang du décor et des monstres dessiné par `tools/make_blood.py` et `tools/make_monster_blood.py`. Sons du sang : `audio/sfx/build_sang.py`, à partir d'enregistrements FSD50K (CC0).
+
+## Licence de Godot Engine (MIT)
+
+Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
+Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

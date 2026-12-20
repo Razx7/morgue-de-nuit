@@ -45,7 +45,7 @@ Recettes dans `audio/sfx/build_peur.py`. Enregistrements CC0 (Freesound, via FSD
 Souffle retenu et caméscope : `audio/sfx/build_souffle.py`. Enregistrements CC0 (Freesound, via FSD50K) : 414213, 401333, 338219, 338220.
 
 Décor vivant et lampe qui tombe : `audio/sfx/build_decor.py`. Enregistrements CC0 (Freesound, via FSD50K) : 249806, 328398, 390368, 259553.
-Sang de l'interface dessiné par `tools/make_blood.py`, avec la police Permanent Marker (Font Diner, licence Apache 2.0, dans `tools/polices/`).
+Titre, menu et avertissements : police Cinzel (Natanael Gama, licence OFL, dans `godot/assets/polices/`). Sang dessiné par `tools/make_blood.py` ; le mot écrit sur le mur utilise Permanent Marker (Font Diner, licence Apache 2.0, dans `tools/polices/`).
 Sang du décor et des monstres dessiné par `tools/make_blood.py` et `tools/make_monster_blood.py`. Sons du sang : `audio/sfx/build_sang.py`, à partir d'enregistrements FSD50K (CC0).
 
 ## Licence de Godot Engine (MIT)

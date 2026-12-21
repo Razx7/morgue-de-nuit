@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morgue de nuit, jeu d'horreur gratuit à télécharger</title>
 <meta name="description" content="Un jeu d'horreur gratuit pour Windows. Tu es le veilleur de nuit d'une morgue. Tiens jusqu'à 6 heures.">
-<meta name="theme-color" content="#ebeae4">
+<meta name="theme-color" content="#0a0908">
 <meta property="og:title" content="Morgue de nuit">
 <meta property="og:description" content="Tiens jusqu'à 6 heures. Gratuit, sur Windows.">
 <meta property="og:image" content="https://razx7.github.io/morgue-de-nuit/img/centre.webp">
@@ -25,6 +25,7 @@
 <main id="contenu">
 
 <section class="hero">
+  <div class="torch" aria-hidden="true"></div>
   <h1><span class="l"><span>Tiens jusqu'à</span></span> <span class="l"><span>6 heures.</span></span></h1>
   <p class="lead">Morgue de nuit est un jeu d'horreur gratuit pour Windows. Tu es le nouveau veilleur. Tu restes assis, et tu attends.</p>
   <div class="composer">
@@ -52,6 +53,7 @@
   <ul class="cards"><li class="rise"><h3>Cinq nuits</h3><div class="pic"><img src="img/centre.webp" alt="Le bureau du veilleur" width="1600" height="900" loading=lazy></div><p>De minuit à six heures. Ta progression est gardée quand tu quittes.</p></li><li class="rise"><h3>Quatre difficultés</h3><div class="pic"><img src="img/porte.webp" alt="La porte du bureau" width="1600" height="900" loading=lazy></div><p>De Facile à Impossible. Commence doucement, personne ne te jugera.</p></li><li class="rise"><h3>Un seul courant</h3><div class="pic"><img src="img/cam5.webp" alt="Les chambres froides vues par la caméra 5" width="1600" height="900" loading=lazy></div><p>Porte, lumière, caméras : tout tire sur la même réserve.</p></li></ul>
 </section>
 
+<div class="drip before-secret"><svg viewBox="0 0 1200 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V14C1189 14 1186 14 1186 24V35A5 5 0 0 1 1176 35V24C1176 14 1173 14 1162 14C1143 14 1136 14 1136 24V29A5 5 0 0 1 1126 29V24C1126 14 1118 14 1099 14C1088 14 1086 14 1086 24V101A5 5 0 0 1 1076 101V24C1076 14 1074 14 1063 14C1054 14 1056 14 1056 24V22A8 8 0 0 1 1040 22V24C1040 14 1042 14 1033 14C1022 14 1022 14 1022 24V100A6 6 0 0 1 1010 100V24C1010 14 1008 14 998 14C991 14 992 14 992 24V47A5 5 0 0 1 982 47V24C982 14 982 14 975 14C956 14 946 14 946 24V70A4 4 0 0 1 938 70V24C938 14 930 14 910 14C898 14 894 14 894 24V30A4 4 0 0 1 886 30V24C886 14 883 14 871 14C860 14 859 14 859 24V45A7 7 0 0 1 845 45V24C845 14 844 14 833 14C824 14 824 14 824 24V34A6 6 0 0 1 812 34V24C812 14 812 14 803 14C792 14 793 14 793 24V44A8 8 0 0 1 777 44V24C777 14 778 14 767 14C750 14 744 14 744 24V46A6 6 0 0 1 732 46V24C732 14 726 14 709 14C694 14 690 14 690 24V100A6 6 0 0 1 678 100V24C678 14 675 14 660 14C641 14 634 14 634 24V24A6 6 0 0 1 622 24V24C622 14 616 14 597 14C579 14 573 14 573 24V100A6 6 0 0 1 561 100V24C561 14 555 14 537 14C517 14 512 14 512 24V44A8 8 0 0 1 496 44V24C496 14 491 14 471 14C453 14 446 14 446 24V101A5 5 0 0 1 436 101V24C436 14 428 14 410 14C395 14 392 14 392 24V99A7 7 0 0 1 378 99V24C378 14 375 14 360 14C343 14 338 14 338 24V28A6 6 0 0 1 326 28V24C326 14 321 14 304 14C294 14 295 14 295 24V26A8 8 0 0 1 279 26V24C279 14 280 14 270 14C257 14 254 14 254 24V34A6 6 0 0 1 242 34V24C242 14 239 14 226 14C211 14 208 14 208 24V32A8 8 0 0 1 192 32V24C192 14 190 14 175 14C163 14 160 14 160 24V47A5 5 0 0 1 150 47V24C150 14 148 14 136 14C119 14 115 14 115 24V44A8 8 0 0 1 99 44V24C99 14 95 14 78 14C67 14 64 14 64 24V69A5 5 0 0 1 54 69V24C54 14 52 14 41 14C31 14 30 14 30 24V100A6 6 0 0 1 18 100V24C18 14 17 14 7 14C-2 14 -1 14 -1 24V23A7 7 0 0 1 -15 23V24C-15 14 -14 14 -23 14V0Z"/></svg></div>
 <section class="secret">
   <div class="block green"><h2 class="words">Tu n'es pas tout seul.</h2><p>On pourrait te montrer qui vient. On préfère que tu le rencontres toi-même.</p></div>
   <div class="morgue">
@@ -100,6 +102,8 @@
   <a class="big" href="https://github.com/Razx7/morgue-de-nuit/releases/latest/download/MorgueDeNuit.zip" data-dl><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg><span>Télécharger le jeu</span></a>
 </section>
 </main>
+<div class="blackout" id="blackout" aria-hidden="true"></div>
+<div class="drip"><svg viewBox="0 0 1200 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V14C1181 14 1176 14 1176 24V99A7 7 0 0 1 1162 99V24C1162 14 1156 14 1137 14C1123 14 1121 14 1121 24V23A7 7 0 0 1 1107 23V24C1107 14 1105 14 1091 14C1084 14 1084 14 1084 24V29A5 5 0 0 1 1074 29V24C1074 14 1074 14 1067 14C1051 14 1048 14 1048 24V99A7 7 0 0 1 1034 99V24C1034 14 1030 14 1014 14C995 14 988 14 988 24V35A5 5 0 0 1 978 35V24C978 14 971 14 952 14C932 14 924 14 924 24V46A6 6 0 0 1 912 46V24C912 14 904 14 884 14C863 14 854 14 854 24V35A5 5 0 0 1 844 35V24C844 14 835 14 814 14C794 14 786 14 786 24V100A6 6 0 0 1 774 100V24C774 14 767 14 747 14C730 14 724 14 724 24V101A5 5 0 0 1 714 101V24C714 14 708 14 692 14C672 14 664 14 664 24V69A5 5 0 0 1 654 69V24C654 14 645 14 625 14C605 14 596 14 596 24V47A5 5 0 0 1 586 47V24C586 14 577 14 557 14C539 14 534 14 534 24V22A8 8 0 0 1 518 22V24C518 14 514 14 496 14C476 14 467 14 467 24V70A4 4 0 0 1 459 70V24C459 14 450 14 430 14C417 14 416 14 416 24V66A8 8 0 0 1 400 66V24C400 14 399 14 386 14C373 14 370 14 370 24V28A6 6 0 0 1 358 28V24C358 14 356 14 343 14C333 14 334 14 334 24V26A8 8 0 0 1 318 26V24C318 14 319 14 309 14C300 14 300 14 300 24V29A5 5 0 0 1 290 29V24C290 14 289 14 280 14C272 14 275 14 275 24V44A8 8 0 0 1 259 44V24C259 14 262 14 254 14C237 14 230 14 230 24V70A4 4 0 0 1 222 70V24C222 14 214 14 197 14C182 14 176 14 176 24V36A4 4 0 0 1 168 36V24C168 14 162 14 147 14C130 14 124 14 124 24V25A5 5 0 0 1 114 25V24C114 14 108 14 92 14C80 14 78 14 78 24V23A7 7 0 0 1 64 23V24C64 14 63 14 51 14C39 14 38 14 38 24V32A8 8 0 0 1 22 32V24C22 14 22 14 10 14C-8 14 -16 14 -16 24V102A4 4 0 0 1 -24 102V24C-24 14 -32 14 -50 14V0Z"/></svg></div>
 <footer>
   <div><p class="brand"><img src="img/icone.png" alt="" width="28" height="28">Morgue de nuit</p><p>Un jeu d'horreur fait maison avec Godot et Blender.</p></div>
   <nav aria-label="Pied de page"><a href="#installer">Installer</a><a href="#questions">Questions</a><a href="https://github.com/Razx7/morgue-de-nuit/releases">Versions</a><a href="CREDITS.txt">Crédits et licences</a></nav>

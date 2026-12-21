@@ -22,7 +22,7 @@ const seen = new IntersectionObserver((es) => es.forEach((e) => {
   e.target.classList.add('in');
   seen.unobserve(e.target);
 }), { rootMargin: '0px 0px -6% 0px' });
-$$('.words,.rise').forEach((e) => seen.observe(e));
+$$('.words,.rise,.drip').forEach((e) => seen.observe(e));
 
 // La barre du haut : l'horloge avance de minuit à 6 h avec la page
 const frame = () => {
@@ -101,7 +101,7 @@ const thud = (at) => {
 $$('.drawer').forEach((d) => d.addEventListener('click', () => {
   d.classList.remove('hit');
   void d.offsetWidth;
-  d.classList.add('hit');
+  d.classList.add('hit', 'scratched');
   $('#knock').textContent = d.dataset.n === '13' ? 'Pas celui-là.' : answers[knocks++ % answers.length];
   try {
     audio ||= new AudioContext();
@@ -139,3 +139,20 @@ msg.addEventListener('timeupdate', () => {
 fetch('maj/index.json').then((r) => r.json()).then((v) => {
   if (/^[\d.]+$/.test(v.version)) $('#version').textContent = `Version ${v.version}, environ 500 Mo, en français`;
 }).catch(() => {});
+
+// La lampe torche suit la souris (ou le doigt)
+const hero = $('.hero');
+hero.addEventListener('pointermove', (e) => {
+  const r = hero.getBoundingClientRect();
+  hero.style.setProperty('--x', `${e.clientX - r.left}px`);
+  hero.style.setProperty('--y', `${e.clientY - r.top}px`);
+});
+// Une seule coupure de courant, en arrivant devant les tiroirs
+if (!calm) {
+  const power = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    $('#blackout').classList.add('go');
+    power.disconnect();
+  }, { threshold: 0.5 });
+  power.observe($('.morgue'));
+}

@@ -3,160 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morgue de nuit, le jeu d'horreur à télécharger</title>
-<meta name="description" content="Un jeu d'horreur gratuit pour Windows. Tu es le veilleur de la morgue. Tu restes assis et tu attends 6 heures.">
-<meta name="theme-color" content="#0b0a0a">
+<title>Morgue de nuit, jeu d'horreur gratuit à télécharger</title>
+<meta name="description" content="Un jeu d'horreur gratuit pour Windows. Tu es le veilleur de nuit d'une morgue. Tiens jusqu'à 6 heures.">
+<meta name="theme-color" content="#ebeae4">
 <meta property="og:title" content="Morgue de nuit">
-<meta property="og:description" content="Tu es le veilleur de la morgue. Tu restes assis et tu attends 6 heures. Gratuit, sur Windows.">
-<meta property="og:image" content="https://razx7.github.io/morgue-de-nuit/img/titre.webp">
+<meta property="og:description" content="Tiens jusqu'à 6 heures. Gratuit, sur Windows.">
+<meta property="og:image" content="https://razx7.github.io/morgue-de-nuit/img/centre.webp">
 <link rel="icon" href="img/icone.png">
-<link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Madefor-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-
 <header class="bar" id="bar">
-  <a class="brand" href="#contenu"><img src="img/icone.png" alt="" width="30" height="30">Morgue de nuit</a>
-  <nav aria-label="Sections">
-    <a href="#boulot">Le boulot</a>
-    <a href="#visiteurs">Les visiteurs</a>
-    <a href="#touches">Les touches</a>
-    <a href="#installer">Installer</a>
-  </nav>
+  <a class="brand" href="#contenu"><img src="img/icone.png" alt="" width="28" height="28">Morgue de nuit</a>
+  <nav aria-label="Sections"><a href="#boulot">Le boulot</a><a href="#repondeur">Le répondeur</a><a href="#installer">Installer</a><a href="#questions">Questions</a></nav>
   <span class="clock" id="clock" aria-hidden="true">00:00</span>
-  <a class="btn small" href="https://github.com/Razx7/morgue-de-nuit/releases/latest/download/MorgueDeNuit.zip">Télécharger</a>
+  <a class="btn small" href="#installer">Télécharger</a>
 </header>
-
 <main id="contenu">
 
 <section class="hero">
-  <video id="film" autoplay muted loop playsinline preload="metadata" poster="img/couloir.webp" aria-hidden="true" tabindex="-1"><source src="img/couloir.mp4" type="video/mp4"></video>
-  <div class="hero-in">
-    <h1><span class="l"><span>Morgue</span></span> <span class="l red"><span>de nuit</span></span></h1>
-    <p class="lead">Tu es le nouveau veilleur. Tu restes assis et tu attends 6 heures. Quelque chose ne veut pas que tu y arrives.</p>
-    <div class="go">
-      <a class="btn" href="https://github.com/Razx7/morgue-de-nuit/releases/latest/download/MorgueDeNuit.zip">Télécharger le jeu<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></a>
-      <p>Gratuit, pour Windows<br><span id="version">Zip de 480 Mo, en français</span></p>
+  <h1><span class="l"><span>Tiens jusqu'à</span></span> <span class="l"><span>6 heures.</span></span></h1>
+  <p class="lead">Morgue de nuit est un jeu d'horreur gratuit pour Windows. Tu es le nouveau veilleur. Tu restes assis, et tu attends.</p>
+  <div class="composer">
+    <div class="box">
+      <p class="typed">Cette nuit, je vais <span id="typed">surveiller les six caméras</span><i class="caret" aria-hidden="true"></i></p>
+      <div class="box-foot"><span id="version">Zip d'environ 500 Mo, en français</span><a class="btn red" href="https://github.com/Razx7/morgue-de-nuit/releases/latest/download/MorgueDeNuit.zip" data-dl>Télécharger le jeu<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></a></div>
     </div>
+    <div class="chips" role="group" aria-label="Choisir une tâche"><button type="button" aria-pressed="true" data-say="surveiller les six caméras">Les caméras</button><button type="button" aria-pressed="false" data-say="fermer la porte">La porte</button><button type="button" aria-pressed="false" data-say="allumer le couloir">La lumière</button><button type="button" aria-pressed="false" data-say="garder le froid">Le froid</button><button type="button" aria-pressed="false" data-say="écouter le répondeur">Le répondeur</button></div>
   </div>
-  <button class="stop" id="stop" type="button">Arrêter la vidéo</button>
 </section>
 
-<section class="wire" aria-label="Images du jeu">
-  <ul id="wire">
-    <li><button type="button"><img src="img/titre.webp" alt="L'écran d'accueil du jeu" width="1600" height="900"></button></li>
-    <li><button type="button"><img src="img/cam4.webp" alt="La salle d'autopsie, vue par la caméra 4" width="1600" height="900"></button></li>
-    <li><button type="button"><img src="img/centre.webp" alt="Le bureau du veilleur" width="1600" height="900"></button></li>
-    <li><button type="button"><img src="img/camescope.webp" alt="La vue du caméscope" width="1600" height="900"></button></li>
-    <li><button type="button"><img src="img/porte.webp" alt="La porte blindée, fermée" width="1600" height="900"></button></li>
-    <li><button type="button"><img src="img/bride.webp" alt="La Mariée, dans le noir du bureau" width="1600" height="900"></button></li>
-    <li><button type="button"><img src="img/cam5.webp" alt="Les chambres froides, vues par la caméra 5" width="1600" height="900"></button></li>
-    <li><button type="button"><img src="img/options.webp" alt="Les réglages du jeu" width="1600" height="900"></button></li>
-  </ul>
-</section>
+<div class="strip" aria-hidden="true"><div class="track"><figure><img src="img/centre.webp" alt="" width="1600" height="900"></figure><figure><img src="img/cam4.webp" alt="" width="1600" height="900"></figure><figure><img src="img/porte.webp" alt="" width="1600" height="900"></figure><figure><img src="img/droite.webp" alt="" width="1600" height="900"></figure><figure><img src="img/cam5.webp" alt="" width="1600" height="900"></figure><figure><img src="img/gauche.webp" alt="" width="1600" height="900"></figure><figure><img src="img/options.webp" alt="" width="1600" height="900"></figure><figure><img src="img/appel.webp" alt="" width="1600" height="900"></figure><figure><img src="img/cam2.webp" alt="" width="1600" height="900"></figure><figure><img src="img/centre.webp" alt="" width="1600" height="900"></figure><figure><img src="img/cam4.webp" alt="" width="1600" height="900"></figure><figure><img src="img/porte.webp" alt="" width="1600" height="900"></figure><figure><img src="img/droite.webp" alt="" width="1600" height="900"></figure><figure><img src="img/cam5.webp" alt="" width="1600" height="900"></figure><figure><img src="img/gauche.webp" alt="" width="1600" height="900"></figure><figure><img src="img/options.webp" alt="" width="1600" height="900"></figure><figure><img src="img/appel.webp" alt="" width="1600" height="900"></figure><figure><img src="img/cam2.webp" alt="" width="1600" height="900"></figure></div></div>
 
 <section class="wrap split" id="boulot">
   <div class="left">
-    <div class="intro"><h2 class="words">Tu ne quittes pas ta chaise.</h2>
-    <p class="sub">Cinq nuits, quatre difficultés, et un seul courant pour tout faire marcher.</p></div>
-    <div class="screen" id="screen"><img src="img/cam2.webp" alt="Une forme floue dans le couloir A, vue par la caméra 2" width="1600" height="900" loading="lazy" class=on><img src="img/porte.webp" alt="La porte blindée du bureau, fermée et griffée" width="1600" height="900" loading="lazy"><img src="img/gauche.webp" alt="Le couloir de gauche, éclairé, vu par la porte ouverte" width="1600" height="900" loading="lazy"><img src="img/droite.webp" alt="Le réglage de la température, à droite du bureau" width="1600" height="900" loading="lazy"><img src="img/appel.webp" alt="Le bureau, avec le répondeur allumé" width="1600" height="900" loading="lazy"><img src="img/camescope.webp" alt="La vue verte du caméscope, la nuit" width="1600" height="900" loading="lazy"></div>
+    <h2 class="words">Une chaise. Un bureau. Une nuit.</h2>
+    <p class="sub">Le travail tient en quelques gestes. Le reste, tu le découvriras.</p>
+    <div class="screen" id="screen"><img src="img/cam4.webp" alt="La salle d'autopsie vue par la caméra 4" width="1600" height="900" loading="lazy" class="on"><img src="img/porte.webp" alt="La porte blindée fermée" width="1600" height="900" loading="lazy"><img src="img/gauche.webp" alt="Le couloir de gauche éclairé" width="1600" height="900" loading="lazy"><img src="img/droite.webp" alt="Le réglage du froid, à droite du bureau" width="1600" height="900" loading="lazy"><img src="img/appel.webp" alt="Le bureau et son répondeur" width="1600" height="900" loading="lazy"></div>
   </div>
-  <ul class="lines" id="jobs">
-    <li><button type="button" aria-expanded="true" aria-controls="job0"><span>Regarde les caméras</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></button><div class="more" id="job0"><p>Six caméras, peu lisibles. Pendant que tu regardes l'écran, tu ne regardes pas la porte.</p></div></li>
-    <li><button type="button" aria-expanded="false" aria-controls="job1"><span>Ferme la porte</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></button><div class="more" id="job1"><p>Elle te sauve, mais elle mange le courant. Et il est limité pour toute la nuit.</p></div></li>
-    <li><button type="button" aria-expanded="false" aria-controls="job2"><span>Allume le couloir</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></button><div class="more" id="job2"><p>Certaines choses n'avancent que dans le noir. Mais la lampe chauffe, et finit par sauter.</p></div></li>
-    <li><button type="button" aria-expanded="false" aria-controls="job3"><span>Garde le froid</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></button><div class="more" id="job3"><p>Si la chambre se réchauffe, un tiroir s'ouvre. Celui-là, il doit rester fermé.</p></div></li>
-    <li><button type="button" aria-expanded="false" aria-controls="job4"><span>Écoute le répondeur</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></button><div class="more" id="job4"><p>Celui qui veillait avant toi t'a laissé des messages. Le téléphone sonne aussi, parfois.</p></div></li>
-    <li><button type="button" aria-expanded="false" aria-controls="job5"><span>Sors le caméscope</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></button><div class="more" id="job5"><p>En difficulté Impossible, l'un d'eux est invisible. Seul ton vieux caméscope le montre, et sa batterie est courte.</p></div></li>
-  </ul>
+  <ul class="lines" id="jobs"><li><button type="button" aria-expanded="true" aria-controls="job0"><span>Regarde les caméras</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></button><div class="more" id="job0"><p>Six caméras qui grésillent. Pendant que tu fixes l'écran, tu ne vois plus ton bureau.</p></div></li><li><button type="button" aria-expanded="false" aria-controls="job1"><span>Ferme la porte</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></button><div class="more" id="job1"><p>Elle te protège, mais elle boit le courant. Et il doit tenir toute la nuit.</p></div></li><li><button type="button" aria-expanded="false" aria-controls="job2"><span>Allume le couloir</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></button><div class="more" id="job2"><p>La lampe aide à voir. Elle chauffe aussi, et peut lâcher.</p></div></li><li><button type="button" aria-expanded="false" aria-controls="job3"><span>Surveille le froid</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></button><div class="more" id="job3"><p>Garde un œil sur la température. Fais-moi confiance.</p></div></li><li><button type="button" aria-expanded="false" aria-controls="job4"><span>Écoute le répondeur</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></button><div class="more" id="job4"><p>Le veilleur d'avant toi a laissé des messages.</p></div></li></ul>
 </section>
 
-<section class="wrap" id="visiteurs">
-  <h2 class="words">Ils sont quatre.</h2>
-  <p class="sub">Ouvre si tu veux voir à quoi tu auras affaire. Personne ne t'oblige.</p>
-  <ul class="cases">
-    <li class="case rise"><div class="vue"><img src="img/drape.webp" alt="Visage du Drapé : deux trous noirs sous un drap blanc" width="720" height="960" loading="lazy"><button type="button" aria-expanded="false" aria-label="Ouvrir : Le Drapé"><i></i><span>Ouvrir</span></button></div><h3>Le Drapé</h3><p>Une forme sous un drap, dans le couloir de gauche. La lumière le fait fuir.</p></li>
-    <li class="case rise"><div class="vue"><img src="img/tiroir.webp" alt="L'occupant du tiroir 13, yeux blancs, qui t'attrape" width="720" height="960" loading="lazy"><button type="button" aria-expanded="false" aria-label="Ouvrir : Tiroir 13"><i></i><span>Ouvrir</span></button></div><h3>Tiroir 13</h3><p>Arrivé sans papiers et sans nom. Seul le froid le retient.</p></li>
-    <li class="case rise"><div class="vue"><img src="img/mariee.webp" alt="La Mariée, en larmes de sang, bouche ouverte" width="720" height="960" loading="lazy"><button type="button" aria-expanded="false" aria-label="Ouvrir : La Mariée"><i></i><span>Ouvrir</span></button></div><h3>La Mariée</h3><p>Elle vient à la vitre. Ne la regarde pas trop longtemps.</p></li>
-    <li class="case rise"><div class="vue"><img src="img/suivant.webp" alt="Le Suivant, paupières cousues et costume sombre" width="720" height="960" loading="lazy"><button type="button" aria-expanded="false" aria-label="Ouvrir : Le Suivant"><i></i><span>Ouvrir</span></button></div><h3>Le Suivant</h3><p>Il se tient derrière toi. Ne te retourne pas.</p></li>
-  </ul>
+<section class="wrap" id="nuits">
+  <h2 class="words">Combien de temps tu tiens ?</h2>
+  <ul class="cards"><li class="rise"><h3>Cinq nuits</h3><div class="pic"><img src="img/centre.webp" alt="Le bureau du veilleur" width="1600" height="900" loading=lazy></div><p>De minuit à six heures. Ta progression est gardée quand tu quittes.</p></li><li class="rise"><h3>Quatre difficultés</h3><div class="pic"><img src="img/porte.webp" alt="La porte du bureau" width="1600" height="900" loading=lazy></div><p>De Facile à Impossible. Commence doucement, personne ne te jugera.</p></li><li class="rise"><h3>Un seul courant</h3><div class="pic"><img src="img/cam5.webp" alt="Les chambres froides vues par la caméra 5" width="1600" height="900" loading=lazy></div><p>Porte, lumière, caméras : tout tire sur la même réserve.</p></li></ul>
 </section>
 
-<section class="message" id="repondeur">
-  <div class="panel">
-    <h2 class="words">Il y a un message pour toi.</h2>
-    <p>André Morel veillait avant toi. C'est son premier message, celui qui t'attend au début de la nuit 1.</p>
+<section class="secret">
+  <div class="block green"><h2 class="words">Tu n'es pas tout seul.</h2><p>On pourrait te montrer qui vient. On préfère que tu le rencontres toi-même.</p></div>
+  <div class="morgue">
+    <div class="drawers"><button type="button" class="drawer" data-n="11" aria-label="Tiroir 11"><b>11</b><i></i></button><button type="button" class="drawer" data-n="12" aria-label="Tiroir 12"><b>12</b><i></i></button><button type="button" class="drawer" data-n="13" aria-label="Tiroir 13"><b>13</b><i></i></button><button type="button" class="drawer" data-n="14" aria-label="Tiroir 14"><b>14</b><i></i></button></div>
+    <p id="knock" role="status">Essaie d'ouvrir un tiroir.</p>
   </div>
-  <div class="machine">
-    <p class="subtitle" id="subtitle">« Si tu écoutes ça, c'est que t'as pris ma place. »</p>
-    <div class="progress"><i id="prog"></i></div>
-    <div class="ctrl"><button class="btn" id="play" type="button">Écouter le message</button><span id="time">0:00 / 0:52</span></div>
+</section>
+
+<section class="wrap split" id="repondeur">
+  <div class="left"><h2 class="words">Il y a un message pour toi.</h2><p class="sub">Le début seulement. La suite t'attend à la nuit 1.</p></div>
+  <div class="machine rise">
+    <div class="wave" id="wave" aria-hidden="true"><i style="--i:0;--h:25%"></i><i style="--i:1;--h:72%"></i><i style="--i:2;--h:44%"></i><i style="--i:3;--h:91%"></i><i style="--i:4;--h:63%"></i><i style="--i:5;--h:35%"></i><i style="--i:6;--h:82%"></i><i style="--i:7;--h:54%"></i><i style="--i:8;--h:26%"></i><i style="--i:9;--h:73%"></i><i style="--i:10;--h:45%"></i><i style="--i:11;--h:92%"></i><i style="--i:12;--h:64%"></i><i style="--i:13;--h:36%"></i><i style="--i:14;--h:83%"></i><i style="--i:15;--h:55%"></i><i style="--i:16;--h:27%"></i><i style="--i:17;--h:74%"></i><i style="--i:18;--h:46%"></i><i style="--i:19;--h:93%"></i><i style="--i:20;--h:65%"></i><i style="--i:21;--h:37%"></i><i style="--i:22;--h:84%"></i><i style="--i:23;--h:56%"></i><i style="--i:24;--h:28%"></i><i style="--i:25;--h:75%"></i><i style="--i:26;--h:47%"></i><i style="--i:27;--h:94%"></i><i style="--i:28;--h:66%"></i><i style="--i:29;--h:38%"></i><i style="--i:30;--h:85%"></i><i style="--i:31;--h:57%"></i><i style="--i:32;--h:29%"></i><i style="--i:33;--h:76%"></i><i style="--i:34;--h:48%"></i><i style="--i:35;--h:95%"></i><i style="--i:36;--h:67%"></i><i style="--i:37;--h:39%"></i><i style="--i:38;--h:86%"></i><i style="--i:39;--h:58%"></i></div>
+    <p class="subtitle" id="subtitle" aria-live="polite">« Si tu écoutes ça, c'est que t'as pris ma place. »</p>
+    <div class="ctrl"><button class="btn red" id="play" type="button">Écouter le message</button><span id="time">0:00 / 0:15</span></div>
     <audio id="morel" src="audio/morel.ogg" preload="none"></audio>
   </div>
 </section>
 
 <section class="pc">
-  <img class="fond" src="img/gauche.webp" alt="" width="1600" height="900" loading="lazy">
-  <div class="wrap">
-    <h2 class="words">Règle-le pour ton PC.</h2>
-    <ul class="trio">
-      <li class="rise"><h3>Quatre qualités</h3><p>Bas, Médium, Élevé ou Ultra. Tu choisis directement celle qu'il te faut, sans passer par les autres.</p></li>
-      <li class="rise"><h3>AMD FSR 2</h3><p>De 96 à 184 images par seconde en mode Performance, mesuré sur une RTX 4060 en 1080p, qualité Élevé.</p></li>
-      <li class="rise"><h3>Toujours à jour</h3><p>Le jeu prend les nouveautés tout seul et garde tes nuits. Tu n'as rien à retélécharger.</p></li>
-    </ul>
+  <h2 class="words">Fait pour ton PC.</h2>
+  <div class="band"><img class="fond" src="img/centre.webp" alt="" loading="lazy">
+    <ul class="trio"><li class="rise"><h3>Quatre qualités graphiques</h3><p>Bas, Médium, Élevé ou Ultra, à choisir dans les options.</p></li><li class="rise"><h3>AMD FSR 2</h3><p>De 96 à 184 images par seconde en mode Performance, mesuré sur une RTX 4060 en 1080p, qualité Élevé.</p></li><li class="rise"><h3>Mises à jour intégrées</h3><p>Le jeu te les propose au lancement. Tu gardes tes nuits.</p></li></ul>
   </div>
 </section>
 
-<section class="wrap split" id="touches">
-  <div class="left"><h2 class="words">Tout se joue au clavier.</h2><p class="sub">Appuie sur Tab pendant la partie pour les revoir.</p></div>
-  <dl class="keys">
-    <div><dt><kbd>Q</kbd><kbd>D</kbd></dt><dd>Tourner la tête</dd></div>
-    <div><dt><kbd>S</kbd></dt><dd>Caméras, puis 1 à 6</dd></div>
-    <div><dt><kbd>Espace</kbd></dt><dd>Porte</dd></div>
-    <div><dt><kbd>F</kbd></dt><dd>Lumière du couloir</dd></div>
-    <div><dt><kbd>E</kbd></dt><dd>Refroidir, en regardant à droite</dd></div>
-    <div><dt><kbd>Ctrl</kbd></dt><dd>Retenir son souffle</dd></div>
-    <div><dt><kbd>Z</kbd></dt><dd>Lire les papiers</dd></div>
-    <div><dt><kbd>R</kbd><kbd>T</kbd></dt><dd>Répondeur, téléphone</dd></div>
-    <div><dt><kbd>C</kbd></dt><dd>Caméscope (Impossible)</dd></div>
-    <div><dt><kbd>Tab</kbd></dt><dd>Revoir les touches</dd></div>
-    <div><dt><kbd>Échap</kbd></dt><dd>Pause</dd></div>
-  </dl>
-</section>
-
 <section class="wrap" id="installer">
-  <h2 class="words">Trois étapes, et tu descends.</h2>
-  <ol class="steps">
-    <li class="rise"><div><h3>Télécharge</h3><p>Le fichier <b>MorgueDeNuit.zip</b>. Selon ta connexion, ça peut prendre plusieurs minutes.</p></div></li>
-    <li class="rise"><div><h3>Décompresse</h3><p>Clic droit sur le fichier, puis « Extraire tout ». Compte environ 700 Mo sur ton disque.</p></div></li>
-    <li class="rise"><div><h3>Lance</h3><p>Double-clique sur <b>MorgueDeNuit.exe</b>. Laisse le fichier <b>.pck</b> à côté de lui, et mets un casque.</p></div></li>
-  </ol>
+  <h2 class="words">Installer le jeu en 4 étapes.</h2>
+  <div class="need"><p>Il te faut un PC Windows 64 bits et environ 700 Mo de libre. Un casque est conseillé.</p>
+    <div class="need-go"><a class="btn red" href="https://github.com/Razx7/morgue-de-nuit/releases/latest/download/MorgueDeNuit.zip" data-dl>Télécharger le jeu<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></a><button type="button" class="btn ghost" id="copy">Copier le lien pour mon PC</button></div></div>
+  <div class="tuto" id="tuto">
+    <ol class="tabs"><li><button type="button" aria-expanded="true" aria-controls="step0"><em>1</em><span>Télécharge</span></button><div class="more" id="step0"><p>Clique sur le bouton, puis attends la fin. Le fichier pèse environ 500 Mo.</p></div></li><li><button type="button" aria-expanded="false" aria-controls="step1"><em>2</em><span>Extrais</span></button><div class="more" id="step1"><p>Dans ton dossier Téléchargements, fais un clic droit sur le fichier, puis « Extraire tout ». Valide avec « Extraire ».</p></div></li><li><button type="button" aria-expanded="false" aria-controls="step2"><em>3</em><span>Lance</span></button><div class="more" id="step2"><p>Ouvre le dossier MorgueDeNuit (s'il y en a un deuxième dedans, ouvre-le aussi), puis double-clique sur l'application MorgueDeNuit. Laisse les fichiers ensemble.</p></div></li><li><button type="button" aria-expanded="false" aria-controls="step3"><em>4</em><span>Autorise</span></button><div class="more" id="step3"><p>Si une fenêtre bleue apparaît, clique sur « Informations complémentaires », puis « Exécuter quand même ». Windows l'affiche parce que le jeu n'est pas signé.</p></div></li></ol>
+    <div class="desk" aria-hidden="true"><div class="scene on"><div class="win"><div class="wbar">Téléchargements</div><div class="file"><i class="ico zip"></i><div><b>MorgueDeNuit.zip</b><span class="dl"><i></i></span></div></div></div></div><div class="scene"><div class="win"><div class="wbar">Téléchargements</div><div class="file sel"><i class="ico zip"></i><div><b>MorgueDeNuit.zip</b></div></div><ul class="menu"><li>Ouvrir</li><li class="hit">Extraire tout…</li><li>Copier</li><li>Supprimer</li></ul></div></div><div class="scene"><div class="win"><div class="wbar">MorgueDeNuit</div><div class="file sel hit2"><img class="ico" src="img/icone.png" alt=""><div><b>MorgueDeNuit.exe</b><span>Application</span></div></div><div class="file"><i class="ico"></i><div><b>MorgueDeNuit.pck</b><span>Fichier du jeu</span></div></div></div></div><div class="scene"><div class="smart"><b>Windows a protégé votre ordinateur</b><p>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.</p><u class="more-info">Informations complémentaires</u><span class="run">Exécuter quand même</span></div></div></div>
+  </div>
 </section>
 
-<section class="wrap split faq">
-  <div class="left"><h2 class="words">Avant de descendre.</h2></div>
-  <div>
-    <details name="faq"><summary>Ça marche sur Mac ou sur téléphone ?<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Non, seulement sur un PC Windows 64 bits. Tu peux lire cette page sur ton téléphone et télécharger plus tard sur ton PC.</p></details>
-    <details name="faq"><summary>Le jeu rame. Je fais quoi ?<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Dans Options, Graphismes, choisis Bas ou Médium : le réglage s'applique tout de suite. Tu peux aussi pousser AMD FSR 2 vers Performance. Il marche sur toutes les cartes, NVIDIA et Intel comprises.</p></details>
-    <details name="faq"><summary>Windows affiche un écran bleu au lancement ?<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Windows peut dire qu'il a « protégé votre ordinateur », parce que le jeu n'est pas signé. Si le fichier vient bien de cette page, clique sur « Informations complémentaires », puis « Exécuter quand même ».</p></details>
-    <details name="faq"><summary>Le micro est-il obligatoire ?<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Non, il est coupé au départ. Si tu l'actives dans Options, Son, le jeu t'entend pour de vrai. Rien n'est enregistré.</p></details>
-    <details name="faq"><summary>Faut-il retélécharger le jeu à chaque nouveauté ?<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Non. Au lancement, le jeu regarde s'il y a du nouveau et ne prend que ce qui a changé. Tes nuits et tes réglages sont gardés. Seule la toute première version, la 1.0, doit être retéléchargée une fois.</p></details>
-    <details name="faq"><summary>Ça fait vraiment peur ?<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Il y a des apparitions soudaines, des cris et du sang. Si ce n'est pas pour toi, ne joue pas seul dans le noir.</p></details>
+<section class="wrap split faq" id="questions">
+  <div class="left"><h2 class="words">Questions fréquentes.</h2></div>
+  <div><details name="faq"><summary>Le jeu est vraiment gratuit ?<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Oui. Pas de compte, pas de paiement.</p></details><details name="faq"><summary>Ça marche sur Mac ou sur téléphone ?<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Non, seulement sur un PC Windows 64 bits. Depuis ton téléphone, copie le lien de cette page et ouvre-le sur ton PC.</p></details><details name="faq"><summary>Le jeu rame. Je fais quoi ?<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Dans Options, Graphismes, choisis Bas ou Médium. Tu peux aussi mettre AMD FSR 2 sur Performance : il marche aussi sur les cartes NVIDIA et Intel.</p></details><details name="faq"><summary>Le micro est-il obligatoire ?<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Non, il est coupé au départ. Si tu l'actives dans Options, Son, le jeu t'entend. Rien n'est enregistré.</p></details><details name="faq"><summary>Faut-il retélécharger à chaque mise à jour ?<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Non. Au lancement, le jeu propose la mise à jour et ne prend que ce qui a changé. Tes nuits et tes réglages sont gardés.</p></details><details name="faq"><summary>Ça fait vraiment peur ?<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><p>Il y a des apparitions soudaines, des cris et du sang. Si ce n'est pas pour toi, ne joue pas.</p></details>
+    <details name="faq"><summary>Quelles sont les touches ?<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></summary><dl class="keys"><div><dt><kbd>Q</kbd><kbd>D</kbd></dt><dd>Tourner la tête</dd></div><div><dt><kbd>S</kbd></dt><dd>Caméras, puis 1 à 6</dd></div><div><dt><kbd>Espace</kbd></dt><dd>Porte</dd></div><div><dt><kbd>F</kbd></dt><dd>Lumière du couloir</dd></div><div><dt><kbd>E</kbd></dt><dd>Refroidir, en regardant à droite</dd></div><div><dt><kbd>Tab</kbd></dt><dd>Revoir les touches en jeu</dd></div><div><dt><kbd>Échap</kbd></dt><dd>Pause</dd></div></dl></details>
   </div>
 </section>
 
 <section class="end">
-  <h2 class="words">Ta nuit commence à minuit.</h2>
-  <a class="btn dark" href="https://github.com/Razx7/morgue-de-nuit/releases/latest/download/MorgueDeNuit.zip">Télécharger le jeu<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg></a>
+  <h2 class="words">Vas-y. Prends ta garde.</h2>
+  <div class="collage"><figure class="rise" style="--i:0"><img src="img/cam5.webp" alt="" width="1600" height="900" loading="lazy"></figure><figure class="rise" style="--i:1"><img src="img/porte.webp" alt="" width="1600" height="900" loading="lazy"></figure><figure class="rise" style="--i:2"><img src="img/droite.webp" alt="" width="1600" height="900" loading="lazy"></figure><figure class="rise" style="--i:3"><img src="img/cam4.webp" alt="" width="1600" height="900" loading="lazy"></figure><figure class="rise" style="--i:4"><img src="img/gauche.webp" alt="" width="1600" height="900" loading="lazy"></figure></div>
+  <a class="big" href="https://github.com/Razx7/morgue-de-nuit/releases/latest/download/MorgueDeNuit.zip" data-dl><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12.5 8l4 4-4 4"/></svg><span>Télécharger le jeu</span></a>
 </section>
 </main>
-
-<footer><p>Un jeu fait maison avec Godot et Blender.</p><a href="CREDITS.txt">Crédits et licences</a></footer>
-
-<dialog id="zoom" aria-label="Image en grand"><form method="dialog"><button class="btn small">Fermer</button></form><img alt=""></dialog>
+<footer>
+  <div><p class="brand"><img src="img/icone.png" alt="" width="28" height="28">Morgue de nuit</p><p>Un jeu d'horreur fait maison avec Godot et Blender.</p></div>
+  <nav aria-label="Pied de page"><a href="#installer">Installer</a><a href="#questions">Questions</a><a href="https://github.com/Razx7/morgue-de-nuit/releases">Versions</a><a href="CREDITS.txt">Crédits et licences</a></nav>
+</footer>
 <script src="soustitres.js"></script>
 <script src="app.js"></script>
 </body>

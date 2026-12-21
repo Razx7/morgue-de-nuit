@@ -50,6 +50,10 @@ Sous-titres, réglages et aide : police Barlow (Jeremy Tribby, licence OFL, dans
 Titre, menu et avertissements : police Cinzel (Natanael Gama, licence OFL, dans `godot/assets/polices/`). Sang dessiné par `tools/make_blood.py` ; le mot écrit sur le mur utilise Permanent Marker (Font Diner, licence Apache 2.0, dans `tools/polices/`).
 Sang du décor et des monstres dessiné par `tools/make_blood.py` et `tools/make_monster_blood.py`. Sons du sang : `audio/sfx/build_sang.py`, à partir d'enregistrements FSD50K (CC0).
 
+## Peau des visages
+
+Détail de peau des visages (pores, rides, barbe) tiré du scan de tête « Lee Perry-Smith » par Lee Perry-Smith / Infinite-Realities (licence Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/), recalé sur chaque monstre et éteint par `tools/peau_scan.py` et `tools/make_flesh_textures.py`.
+
 ## Licence de Godot Engine (MIT)
 
 Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).

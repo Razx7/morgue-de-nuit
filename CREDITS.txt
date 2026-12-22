@@ -41,10 +41,11 @@ Special Elite (Astigmatic, licence Apache 2.0), Reenie Beanie (James Grieshaber,
 ## Fausses alertes et interface
 
 Recettes dans `audio/sfx/build_peur.py`. Enregistrements CC0 (Freesound, via FSD50K) : 264589, 188204, 419972, 125956, 273466, 434548, 386218, 405320.
-Étiquette des menus dessinée par `tools/make_tag.py` ; silhouette fabriquée par `blender/build_silhouette.py` (MPFB, CC0).
+Étiquette des menus dessinée par `tools/make_tag.py` ; silhouette et veilleur fabriqués par `blender/figures.py` (MPFB, CC0).
 Souffle retenu et caméscope : `audio/sfx/build_souffle.py`. Enregistrements CC0 (Freesound, via FSD50K) : 414213, 401333, 338219, 338220.
 
 Décor vivant et lampe qui tombe : `audio/sfx/build_decor.py`. Enregistrements CC0 (Freesound, via FSD50K) : 249806, 328398, 390368, 259553.
+Bâtiment qui vit (tuyaux, compresseur, monte-charge), pas à l'étage et fond sonore de chaque salle : `audio/sfx/build_batiment.py`. Synthèse et enregistrements CC0 (Freesound, via FSD50K) : 369119, 369081, 369111, 369112, 369110, 369088, 340534, 104003, 273466, 257904, 257898, 257902, 248258, 159645, 402464, 249806, 137235.
 Sous-titres, réglages et aide : police Barlow (Jeremy Tribby, licence OFL, dans `godot/assets/polices/`).
 
 Titre, menu et avertissements : police Cinzel (Natanael Gama, licence OFL, dans `godot/assets/polices/`). Sang dessiné par `tools/make_blood.py` ; le mot écrit sur le mur utilise Permanent Marker (Font Diner, licence Apache 2.0, dans `tools/polices/`).
